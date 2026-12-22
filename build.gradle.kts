@@ -36,7 +36,7 @@ repositories {
     maven { url = uri("https://build.shibboleth.net/maven/releases/") }
 }
 
-val ktorVersion = "3.5.2"
+val ktorVersion = "3.6.2"
 val logbackVersion = "1.6.3"
 val logstashVersion = "9.0"
 val micrometerVersion = "1.17.1"
@@ -53,9 +53,49 @@ val cxfVersion = "4.2.3"
 val ibmmqVersion = "10.0.0.0"
 val glassfishJaxbVersion = "4.0.9"
 val tjenestespesifikasjonVersion = "1.0_20260824090107_516d013"
-val opentelemetryVersion = "2.31.1"
+val opentelemetryVersion = "2.33.0"
+val nettyVersion = "4.2.21.Final"
+val bouncyCastleVersion = "1.85"
+val jacksonVersion = "3.2.3"
 
 dependencies {
+    constraints {
+        // Remove these constraints when upstream dependencies resolve Jackson 3.2.3 or newer.
+        implementation("tools.jackson.core:jackson-core:$jacksonVersion") {
+            because("CVE-2026-89407, CVE-2026-89425")
+        }
+        implementation("tools.jackson.core:jackson-databind:$jacksonVersion") {
+            because("CVE-2026-68497, CVE-2026-91776, CVE-2026-91777, CVE-2026-19032, CVE-2026-83557")
+        }
+        implementation("com.fasterxml.jackson.core:jackson-core:2.22.1") {
+            because("jackson-core: Number Length Constraint Bypass in Async Parser Leads to Potential DoS Condition. Affected version >= 2.19.0, < 2.21.1")
+        }
+        implementation("org.apache.neethi:neethi:3.2.2") {
+            because("CVE-2026-42402: Apache Neethi is vulnerable to a Denial of Service attack through algorithmic complexity in policy normalization. Affected version < 3.2.2, patched in >= 3.2.2")
+        }
+        implementation("org.apache.commons:commons-lang3:3.18.0") {
+            because("CVE-2025-48924: Uncontrolled Recursion vulnerability in Apache Commons Lang. >= 3.0 < 3.18.0")
+        }
+        // Remove this constraint when upstream dependencies resolve Commons IO 2.14.0 or newer.
+        implementation("commons-io:commons-io:2.14.0") {
+            because("CVE-2024-47554")
+        }
+        // Remove this constraint when upstream dependencies resolve JSON-java 20260719 or newer.
+        implementation("org.json:json:20260719") {
+            because("CVE-2026-59171")
+        }
+        // Remove these constraints when the upstream dependencies resolve Bouncy Castle 1.85 or newer.
+        implementation("org.bouncycastle:bcprov-jdk18on:$bouncyCastleVersion") {
+            because("CVE-2026-8763, CVE-2026-13506: Bouncy Castle versions before 1.85 are affected")
+        }
+        implementation("org.bouncycastle:bcpkix-jdk18on:$bouncyCastleVersion") {
+            because("Keep Bouncy Castle PKIX aligned with bcprov-jdk18on (CVE-2026-8763)")
+        }
+    }
+
+    implementation(platform("io.netty:netty-bom:$nettyVersion")) {
+        because("Multiple versions of netty has vulnerable dependencies. Affected version < 4.2.17.Final")
+    }
 
     // Ktor server
     implementation("io.ktor:ktor-server-call-logging-jvm:$ktorVersion")
@@ -115,45 +155,6 @@ dependencies {
     testImplementation("io.kotest:kotest-assertions-core-jvm:$kotestVersion")
     testImplementation("io.kotest:kotest-runner-junit5:$kotestVersion")
     testImplementation("io.mockk:mockk:$mockkVersion")
-}
-
-configurations.all {
-    resolutionStrategy {
-        eachDependency {
-            if (requested.group == "io.netty") {
-                useVersion("4.2.16.Final")
-                because("Multiple versions of netty has vulnerable dependencies. Affected version < 4.2.15.Final")
-            }
-            if (requested.group == "tools.jackson.core" && requested.name == "jackson-core") {
-                useVersion("3.2.1")
-                because("Jackson Core: Document length constraint bypass in blocking, async, and DataInput parsers. Affected version >= 3.0.0, <= 3.1.0")
-            }
-            if (requested.group == "com.fasterxml.jackson.core" && requested.name == "jackson-core") {
-                useVersion("2.22.1")
-                because("jackson-core: Number Length Constraint Bypass in Async Parser Leads to Potential DoS Condition. Affected version >= 2.19.0, < 2.21.1")
-            }
-            if (requested.group == "org.apache.neethi" && requested.name == "neethi") {
-                useVersion("3.2.2")
-                because(
-                    "CVE-2026-42402: Apache Neethi is vulnerable to a Denial of Service attack through algorithmic complexity in policy normalization. Affected version < 3.2.2, patched in >= 3.2.2",
-                )
-            }
-            if (requested.group == "org.apache.commons" && requested.name == "commons-lang3") {
-                useVersion("3.18.0")
-                because(
-                    "CVE-2025-48924: Uncontrolled Recursion vulnerability in Apache Commons Lang. >= 3.0 < 3.18.0",
-                )
-            }
-            if (requested.group == "org.bouncycastle" && requested.name == "bcprov-jdk18on") {
-                useVersion("1.84")
-                because("Bouncy Castle Has Covert Timing Channel Vulnerability. Affected version >= 1.71, < 1.84")
-            }
-            if (requested.group == "org.bouncycastle" && requested.name == "bcpkix-jdk18on") {
-                useVersion("1.84")
-                because("CVE-2026-5588: Affected version >= 1.71, < 1.84")
-            }
-        }
-    }
 }
 
 sourceSets {

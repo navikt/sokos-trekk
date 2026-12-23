@@ -76,10 +76,6 @@ dependencies {
         implementation("org.apache.commons:commons-lang3:3.18.0") {
             because("CVE-2025-48924: Uncontrolled Recursion vulnerability in Apache Commons Lang. >= 3.0 < 3.18.0")
         }
-        // Remove this constraint when upstream dependencies resolve Commons IO 2.14.0 or newer.
-        implementation("commons-io:commons-io:2.14.0") {
-            because("CVE-2024-47554")
-        }
         // Remove this constraint when upstream dependencies resolve JSON-java 20260719 or newer.
         implementation("org.json:json:20260719") {
             because("CVE-2026-59171")

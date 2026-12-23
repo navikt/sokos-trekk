@@ -67,7 +67,7 @@ dependencies {
         implementation("tools.jackson.core:jackson-databind:$jacksonVersion") {
             because("CVE-2026-68497, CVE-2026-91776, CVE-2026-91777, CVE-2026-19032, CVE-2026-83557")
         }
-        implementation("com.fasterxml.jackson.core:jackson-core:2.22.1") {
+        implementation("com.fasterxml.jackson.core:jackson-core:2.22.3") {
             because("jackson-core: Number Length Constraint Bypass in Async Parser Leads to Potential DoS Condition. Affected version >= 2.19.0, < 2.21.1")
         }
         implementation("org.apache.neethi:neethi:3.2.2") {

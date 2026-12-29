@@ -36,7 +36,7 @@ repositories {
     maven { url = uri("https://build.shibboleth.net/maven/releases/") }
 }
 
-val ktorVersion = "3.6.2"
+val ktorVersion = "3.6.3"
 val logbackVersion = "1.6.3"
 val logstashVersion = "9.0"
 val micrometerVersion = "1.17.1"

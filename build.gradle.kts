@@ -8,7 +8,7 @@ plugins {
     kotlin("jvm") version "2.5.0"
     kotlin("plugin.serialization") version "2.5.0"
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
-    id("org.jetbrains.kotlinx.kover") version "0.9.9"
+    id("org.jetbrains.kotlinx.kover") version "0.9.11"
     application
 }
 
@@ -37,26 +37,26 @@ repositories {
 }
 
 val ktorVersion = "3.6.3"
-val logbackVersion = "1.6.3"
+val logbackVersion = "1.6.10"
 val logstashVersion = "9.0"
-val micrometerVersion = "1.17.1"
+val micrometerVersion = "1.18.1"
 val kotlinLoggingVersion = "3.0.5"
 val natpryceVersion = "1.6.10.0"
-val kotestVersion = "6.2.5"
-val kotlinxSerializationVersion = "1.11.0"
-val kotlinxDatetimeVersion = "0.8.0-0.6.x-compat"
-val mockkVersion = "1.14.11"
+val kotestVersion = "6.3.0"
+val kotlinxSerializationVersion = "1.13.0"
+val kotlinxDatetimeVersion = "0.9.1-0.6.x-compat"
+val mockkVersion = "1.14.13"
 
 val aallamUlidVersion = "1.6.0"
 
 val cxfVersion = "4.2.5"
-val ibmmqVersion = "10.0.0.0"
-val glassfishJaxbVersion = "4.0.9"
+val ibmmqVersion = "10.0.1.0"
+val glassfishJaxbVersion = "4.0.10"
 val tjenestespesifikasjonVersion = "1.0_20260824090107_516d013"
-val opentelemetryVersion = "2.33.0"
-val nettyVersion = "4.2.21.Final"
-val bouncyCastleVersion = "1.85"
-val jacksonVersion = "3.2.3"
+val opentelemetryVersion = "2.34.0"
+val nettyVersion = "4.2.22.Final"
+val bouncyCastleVersion = "1.87"
+val jacksonVersion = "3.3.1"
 
 dependencies {
     constraints {
@@ -67,17 +67,17 @@ dependencies {
         implementation("tools.jackson.core:jackson-databind:$jacksonVersion") {
             because("CVE-2026-68497, CVE-2026-91776, CVE-2026-91777, CVE-2026-19032, CVE-2026-83557")
         }
-        implementation("com.fasterxml.jackson.core:jackson-core:2.22.3") {
+        implementation("com.fasterxml.jackson.core:jackson-core:2.23.1") {
             because("jackson-core: Number Length Constraint Bypass in Async Parser Leads to Potential DoS Condition. Affected version >= 2.19.0, < 2.21.1")
         }
-        implementation("org.apache.neethi:neethi:3.2.2") {
+        implementation("org.apache.neethi:neethi:3.2.4") {
             because("CVE-2026-42402: Apache Neethi is vulnerable to a Denial of Service attack through algorithmic complexity in policy normalization. Affected version < 3.2.2, patched in >= 3.2.2")
         }
-        implementation("org.apache.commons:commons-lang3:3.18.0") {
+        implementation("org.apache.commons:commons-lang3:3.22.0") {
             because("CVE-2025-48924: Uncontrolled Recursion vulnerability in Apache Commons Lang. >= 3.0 < 3.18.0")
         }
         // Remove when upstream dependencies resolve Velocity 2.4.1 or newer.
-        implementation("org.apache.velocity:velocity-engine-core:2.4.1") {
+        implementation("org.apache.velocity:velocity-engine-core:2.5") {
             because("CVE-2024-47554: Velocity 2.3 embeds Commons IO 2.8.0")
         }
         // Remove this constraint when upstream dependencies resolve JSON-java 20260719 or newer.

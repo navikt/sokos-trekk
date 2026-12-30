@@ -81,7 +81,7 @@ dependencies {
             because("CVE-2024-47554: Velocity 2.3 embeds Commons IO 2.8.0")
         }
         // Remove this constraint when upstream dependencies resolve JSON-java 20260719 or newer.
-        implementation("org.json:json:20260719") {
+        implementation("org.json:json:20261213") {
             because("CVE-2026-59171")
         }
         // Remove these constraints when the upstream dependencies resolve Bouncy Castle 1.85 or newer.
